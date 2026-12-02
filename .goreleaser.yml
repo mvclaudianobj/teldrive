@@ -1,5 +1,5 @@
 version: 2
-project_name: teldrive
+project_name: marksdrive
 
 before:
   hooks:
@@ -7,9 +7,9 @@ before:
     - "env VERSION={{ .Version }} bun run --cwd ui build"
 
 builds:
-  - id: teldrive
+  - id: marksdrive
     main: ./cmd/teldrive
-    binary: teldrive
+    binary: marksdrive
     env:
       - CGO_ENABLED=0
     flags:
@@ -44,11 +44,11 @@ archives:
       - README*.md
 
 dockers_v2:
-  - id: teldrive
+  - id: marksdrive
     ids:
-      - teldrive
+      - marksdrive
     images:
-      - "ghcr.io/tgdrive/{{ .ProjectName }}"
+      - "ghcr.io/mvclaudianobj/{{ .ProjectName }}"
     tags:
       - "{{ .Tag }}"
       - "{{ .Major }}"

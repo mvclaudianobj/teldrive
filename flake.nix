@@ -1,5 +1,5 @@
 {
-  description = "Teldrive server binary";
+  description = "MarksDrive server binary";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 

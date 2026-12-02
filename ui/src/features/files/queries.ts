@@ -27,7 +27,7 @@ function validateFileList(data: FileListResponse): FileListResponse {
   const result = fileListSchema.safeParse(data);
   if (!result.success) {
     throw invalidResponse(
-      "Teldrive received data from an incompatible API version. Refresh after the server and UI are upgraded together.",
+      "MarksDrive received data from an incompatible API version. Refresh after the server and UI are upgraded together.",
     );
   }
   return data;
@@ -140,7 +140,7 @@ export function useInfiniteFilePages(search: FileRouteSearch, status: FileStatus
         signal,
       });
       if (!result.data) {
-        throw invalidResponse("Teldrive returned an empty file-list response.");
+        throw invalidResponse("MarksDrive returned an empty file-list response.");
       }
       return validateFileList(result.data);
     },

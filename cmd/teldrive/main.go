@@ -36,8 +36,8 @@ func main() {
 
 func newRootCommand() *cobra.Command {
 	root := &cobra.Command{
-		Use:           "teldrive",
-		Short:         "Telegram-backed cloud storage server",
+		Use:           "marksdrive",
+		Short:         "MarksDrive, armazenamento em nuvem baseado no Telegram",
 		SilenceUsage:  true,
 		SilenceErrors: true,
 	}
@@ -50,7 +50,7 @@ func newRunCommand() *cobra.Command {
 	cmd := &cobra.Command{
 		Use:     "run",
 		Aliases: []string{"serve"},
-		Short:   "Start the TelDrive server",
+		Short:   "Start the MarksDrive server",
 		Args:    cobra.NoArgs,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			cfg, err := loader.Load(cmd.Flags())
@@ -65,11 +65,11 @@ func newRunCommand() *cobra.Command {
 			slog.SetDefault(logger)
 			application, err := app.New(cmd.Context(), cfg, app.Dependencies{Logger: logger, Version: buildVersion()})
 			if err != nil {
-				return fmt.Errorf("initialize TelDrive: %w", err)
+				return fmt.Errorf("initialize MarksDrive: %w", err)
 			}
-			logger.Info("application.starting", "address", cfg.HTTP.Address, "version", buildVersion(), "commit", commit)
+			logger.Info("application.starting", "application", "MarksDrive", "address", cfg.HTTP.Address, "version", buildVersion(), "commit", commit)
 			if err := application.Run(cmd.Context()); err != nil && !errors.Is(err, context.Canceled) {
-				logger.Error("application.stopped", "error", err)
+				logger.Error("application.stopped", "application", "MarksDrive", "error", err)
 				return err
 			}
 			logger.Info("application.stopped")
@@ -99,7 +99,7 @@ func newCheckCommand() *cobra.Command {
 			slog.SetDefault(logger)
 			application, err := app.New(cmd.Context(), cfg, app.Dependencies{Logger: logger, Version: buildVersion()})
 			if err != nil {
-				return fmt.Errorf("initialize TelDrive: %w", err)
+				return fmt.Errorf("initialize MarksDrive: %w", err)
 			}
 			if err := application.Close(); err != nil {
 				return fmt.Errorf("close checked application: %w", err)
@@ -136,7 +136,7 @@ func newBackfillPartSizesCommand() *cobra.Command {
 
 			application, err := app.New(cmd.Context(), cfg, app.Dependencies{Logger: logger, Version: buildVersion()})
 			if err != nil {
-				return fmt.Errorf("initialize TelDrive: %w", err)
+				return fmt.Errorf("initialize MarksDrive: %w", err)
 			}
 			defer application.Close()
 
@@ -160,7 +160,7 @@ func newVersionCommand() *cobra.Command {
 			if len(shortCommit) > 7 {
 				shortCommit = shortCommit[:7]
 			}
-			fmt.Fprintf(cmd.OutOrStdout(), "teldrive %s\n- commit: %s\n- built: %s\n- go/version: %s\n- os/arch: %s/%s\n",
+			fmt.Fprintf(cmd.OutOrStdout(), "marksdrive %s\n- commit: %s\n- built: %s\n- go/version: %s\n- os/arch: %s/%s\n",
 				buildVersion(), shortCommit, date, runtime.Version(), runtime.GOOS, runtime.GOARCH)
 		},
 	}

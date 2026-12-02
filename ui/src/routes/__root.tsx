@@ -33,7 +33,6 @@ import ChevronRightIcon from "~icons/gravity-ui/chevron-right";
 import StorageIcon from "~icons/gravity-ui/database";
 import FolderIcon from "~icons/gravity-ui/folder";
 import SettingsIcon from "~icons/gravity-ui/gear";
-import LogoIcon from "~icons/gravity-ui/layers";
 import GridIcon from "~icons/gravity-ui/layout-header-cells";
 import TasksIcon from "~icons/gravity-ui/list-ul";
 import SearchIcon from "~icons/gravity-ui/magnifier";
@@ -176,8 +175,11 @@ function Sidebar({
       )}
     >
       <div className="flex h-16 items-center gap-3 px-4">
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-accent text-accent-foreground">
-          <LogoIcon className="size-4" />
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#0f172a] text-[#38bdf8]">
+          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 fill-none stroke-current" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 18V6l8 8 8-8v12" />
+            <circle cx="20" cy="19" r="1" className="fill-[#22c55e] stroke-none" />
+          </svg>
         </div>
         <div
           className={cn(
@@ -185,7 +187,7 @@ function Sidebar({
             collapsed && !mobile ? "max-w-0 opacity-0" : "max-w-40 opacity-100",
           )}
         >
-          <p className="text-base font-semibold tracking-tight">Teldrive</p>
+          <p className="text-base font-semibold tracking-tight">Marks<span className="text-[#38bdf8]">Drive</span></p>
           <p className="text-[10px] uppercase tracking-[0.16em] text-muted">{t("app.tagline")}</p>
         </div>
       </div>

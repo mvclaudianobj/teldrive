@@ -1,4 +1,4 @@
-# Teldrive
+# MarksDrive
 
 Telegram-backed file storage with a web interface, an HTTP API, and rclone integration.
 
@@ -6,7 +6,7 @@ Telegram-backed file storage with a web interface, an HTTP API, and rclone integ
 
 ## Install
 
-Teldrive requires PostgreSQL and a Telegram account. Choose a deployment method:
+MarksDrive requires PostgreSQL and a Telegram account. Choose a deployment method:
 
 - [Linux and Windows binaries](https://tgdrive.github.io/teldrive/installation/binary)
 - [Nix, NixOS, and Home Manager](https://tgdrive.github.io/teldrive/installation/nix)
@@ -25,7 +25,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Supported development commands are in `j
 
 ## Donate
 
-If you find Teldrive useful, consider a [PayPal donation](https://paypal.me/redux234).
+MarksDrive is based on [TelDrive](https://github.com/tgdrive/teldrive), an open-source project. See its documentation for upstream configuration and operations.
 
 ## Star History
 

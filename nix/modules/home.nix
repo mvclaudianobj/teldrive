@@ -40,7 +40,7 @@ in
         WantedBy = [ "default.target" ];
       };
       Service = {
-        ExecStart = "${cfg.package}/bin/teldrive run";
+        ExecStart = "${cfg.package}/bin/marksdrive run";
         Restart = "on-failure";
         Environment = lib.mapAttrsToList (name: value: "${name}=${value}") (toEnv cfg.settings);
       }

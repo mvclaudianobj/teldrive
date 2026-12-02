@@ -3,7 +3,7 @@ set dotenv-load := true
 openapi_spec := "openapi/teldrive.openapi.yaml"
 ui_dir := "ui"
 docs_dir := "docs"
-binary := "bin/teldrive"
+binary := "bin/marksdrive"
 version := env_var_or_default("VERSION", "dev")
 default_commit := `git rev-parse --short HEAD 2>/dev/null || echo unknown`
 default_build_date := `date -u +%Y-%m-%dT%H:%M:%SZ`
@@ -155,7 +155,7 @@ dev:
     exit "$status"
 
 image:
-    podman build --build-arg VERSION={{version}} --build-arg COMMIT={{commit}} --build-arg BUILD_DATE={{build_date}} -t teldrive-backend:{{version}} .
+    podman build --build-arg VERSION={{version}} --build-arg COMMIT={{commit}} --build-arg BUILD_DATE={{build_date}} -t marksdrive-backend:{{version}} .
 
 test-unit:
     go test ./...

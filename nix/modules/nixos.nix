@@ -64,7 +64,7 @@ in
       };
       serviceConfig =
         {
-          ExecStart = "${cfg.package}/bin/teldrive run";
+          ExecStart = "${cfg.package}/bin/marksdrive run";
           StateDirectory = "teldrive";
           WorkingDirectory = "/var/lib/teldrive";
           Restart = "on-failure";

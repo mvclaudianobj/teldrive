@@ -37,19 +37,10 @@
   }
 }
 
-/* ─── Font ─── */
-@font-face {
-  font-family: "Geist";
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 900;
-  src: url("/fonts/geist.woff2") format("woff2");
-}
-
 /* ─── Theme tokens ─── */
 @theme inline {
   --font-sans:
-    "Geist", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
+    "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji",
     "Segoe UI Symbol", "Noto Color Emoji";
 
   --color-sidebar: var(--sidebar);
@@ -117,7 +108,7 @@
     --default: oklch(0.922 0 0);
     --default-foreground: oklch(0.145 0 0);
 
-    --accent: oklch(0.45 0.12 40);
+    --accent: oklch(0.746 0.14 232);
     --accent-foreground: oklch(0.99 0 0);
 
     --danger: oklch(0.637 0.208 25);
@@ -135,64 +126,64 @@
     --sidebar-border: oklch(0.929 0 0);
   }
 
-  /* ─── Dark theme (warm cinema) ─── */
+  /* ─── Dark theme (MarksDrive navy) ─── */
   .dark,
   [data-theme="dark"] {
     color-scheme: dark;
 
-    --background: oklch(0.13 0.005 70);
+    --background: oklch(0.13 0.015 260);
     --foreground: oklch(0.955 0 0);
 
-    --surface: oklch(0.17 0.006 70);
+    --surface: oklch(0.17 0.02 260);
     --surface-foreground: oklch(0.955 0 0);
 
-    --overlay: oklch(0.21 0.008 70);
+    --overlay: oklch(0.21 0.02 260);
     --overlay-foreground: oklch(0.955 0 0);
 
-    --muted-background: oklch(0.22 0.008 70);
-    --muted: oklch(0.72 0.008 70);
+    --muted-background: oklch(0.22 0.02 260);
+    --muted: oklch(0.72 0.015 260);
 
-    --default: oklch(0.28 0.01 65);
-    --default-foreground: oklch(0.92 0.04 65);
+    --default: oklch(0.28 0.025 260);
+    --default-foreground: oklch(0.92 0.025 230);
 
     --field-background: oklch(0.235 0.008 70);
     --field-foreground: var(--foreground);
     --field-placeholder: var(--muted);
 
-    --accent: oklch(0.86 0.09 70);
-    --accent-foreground: oklch(0.15 0.02 200);
+    --accent: oklch(0.746 0.14 232);
+    --accent-foreground: oklch(0.15 0.025 260);
 
     --danger: oklch(0.637 0.208 25);
     --danger-foreground: oklch(0.99 0 0);
 
-    --separator: oklch(0.26 0.008 70);
-    --field-border: oklch(0.32 0.008 70);
+    --separator: oklch(0.26 0.02 260);
+    --field-border: oklch(0.32 0.02 260);
     --focus: var(--accent);
 
-    --border: oklch(0.24 0.008 70);
-    --sidebar: oklch(0.16 0.005 70);
+    --border: oklch(0.24 0.02 260);
+    --sidebar: oklch(0.16 0.015 260);
     --sidebar-foreground: oklch(0.89 0 0);
-    --sidebar-border: oklch(0.24 0.006 70);
+    --sidebar-border: oklch(0.24 0.02 260);
   }
 }
 
 /* ─── Component layer ─── */
 @layer components {
   .glass-panel {
-    background-color: oklch(0.21 0.008 70 / 0.6);
+    background-color: oklch(0.21 0.02 260 / 0.6);
     backdrop-filter: blur(16px);
     -webkit-backdrop-filter: blur(16px);
-    border: 1px solid oklch(0.95 0.02 70 / 0.08);
+    border: 1px solid oklch(0.95 0.02 230 / 0.08);
     box-shadow:
       0 4px 24px oklch(0 0 0 / 0.3),
       inset 0 1px 0 oklch(1 1 0 / 0.04);
   }
 
   .glass-panel-lg {
-    background-color: oklch(0.23 0.01 70 / 0.7);
+    background-color: oklch(0.23 0.02 260 / 0.7);
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-    border: 1px solid oklch(0.95 0.02 70 / 0.1);
+    border: 1px solid oklch(0.95 0.02 230 / 0.1);
     box-shadow:
       0 8px 32px oklch(0 0 0 / 0.35),
       inset 0 1px 0 oklch(1 1 0 / 0.05);
@@ -202,8 +193,8 @@
     background: linear-gradient(
       180deg,
       transparent 0%,
-      oklch(0.12 0.01 70 / 0.4) 40%,
-      oklch(0.13 0.005 70) 100%
+      oklch(0.12 0.02 260 / 0.4) 40%,
+      oklch(0.13 0.015 260) 100%
     );
   }
 }
@@ -274,7 +265,7 @@ foliate-view::part(head),
 foliate-view::part(foot) {
   color: color-mix(in srgb, currentColor 55%, transparent);
   font:
-    500 11px / 1 "Geist",
+    500 11px / 1 "Inter",
     sans-serif;
 }
 

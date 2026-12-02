@@ -30,10 +30,13 @@ buildGoModule {
   '';
   doCheck = false;
   nativeBuildInputs = [ installShellFiles ];
-  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-    installShellCompletion --cmd teldrive \
-      --bash <($out/bin/teldrive completion bash) \
-      --zsh <($out/bin/teldrive completion zsh) \
-      --fish <($out/bin/teldrive completion fish)
+  postInstall = ''
+    mv $out/bin/teldrive $out/bin/marksdrive
+    ${lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+      installShellCompletion --cmd marksdrive \
+        --bash <($out/bin/marksdrive completion bash) \
+        --zsh <($out/bin/marksdrive completion zsh) \
+        --fish <($out/bin/marksdrive completion fish)
+    ''}
   '';
 }

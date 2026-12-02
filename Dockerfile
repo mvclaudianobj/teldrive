@@ -19,11 +19,11 @@ COPY . .
 COPY --from=ui-build /src/ui/dist ./ui/dist
 RUN CGO_ENABLED=0 go build -trimpath \
     -ldflags "-s -w -X main.version=${VERSION} -X main.commit=${COMMIT} -X main.date=${BUILD_DATE}" \
-    -o /out/teldrive ./cmd/teldrive
+    -o /out/marksdrive ./cmd/teldrive
 
 FROM gcr.io/distroless/static-debian12:nonroot
-COPY --from=build /out/teldrive /usr/bin/teldrive
+COPY --from=build /out/marksdrive /usr/bin/marksdrive
 EXPOSE 8080
 USER nonroot:nonroot
-ENTRYPOINT ["/usr/bin/teldrive"]
+ENTRYPOINT ["/usr/bin/marksdrive"]
 CMD ["serve"]

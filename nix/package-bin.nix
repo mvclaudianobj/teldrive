@@ -14,6 +14,7 @@ in stdenv.mkDerivation {
   installPhase = ''
     runHook preInstall
     install -Dm755 teldrive $out/bin/teldrive
+    ln -s teldrive $out/bin/marksdrive
     runHook postInstall
   '';
   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
