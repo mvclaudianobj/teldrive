@@ -22,6 +22,7 @@ Follow Telegram's terms and API limits. Accounts and stored files can become una
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Supported development commands are in `justfile`.
+For a clean release build with pinned tool images, see [Reproducible release builds](docs/reproducible-build.md).
 
 ## Donate
 
