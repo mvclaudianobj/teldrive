@@ -15,9 +15,9 @@ import { SelectionActionButton } from "@/features/files/file-selection-toolbar";
 import { newIdempotencyKey } from "@/features/shared/idempotency";
 import { useFormatBytes } from "@/lib/format";
 import { useAppLocale } from "@/lib/locale";
+import { useTheme } from "@/lib/theme";
 import DownloadIcon from "~icons/gravity-ui/arrow-down-to-line";
 import UploadIcon from "~icons/gravity-ui/arrow-up-from-line";
-import LogoIcon from "~icons/gravity-ui/layers";
 import LinkIcon from "~icons/gravity-ui/link";
 import PencilIcon from "~icons/gravity-ui/pencil";
 import PlusIcon from "~icons/gravity-ui/plus";
@@ -51,6 +51,30 @@ function PublicSharePage() {
   const [previewFile, setPreviewFile] = useState<FileEntry>();
   const [uploading, setUploading] = useState(false);
   const { t } = useAppLocale();
+  const { resolvedTheme } = useTheme();
+  const brandTheme = resolvedTheme === "dark" ? "escuro" : "claro";
+  useEffect(() => {
+    const title = share ? `${share.file.name} · MarksDrive` : "MarksDrive — Marks Infrastructure";
+    document.title = title;
+    const ogTitle = document.querySelector<HTMLMetaElement>('meta[property="og:title"]');
+    const ogDescription = document.querySelector<HTMLMetaElement>(
+      'meta[property="og:description"]',
+    );
+    const ogImage = document.querySelector<HTMLMetaElement>('meta[property="og:image"]');
+    if (ogTitle) ogTitle.content = title;
+    if (ogDescription) ogDescription.content = "Compartilhado com segurança pelo MarksDrive.";
+    if (ogImage) {
+      ogImage.content = new URL(
+        "/images/marks-drive/banner-escuro-1200.webp",
+        window.location.origin,
+      ).href;
+    }
+    return () => {
+      document.title = "MarksDrive — Marks Infrastructure";
+      if (ogTitle) ogTitle.content = "MarksDrive — Marks Infrastructure";
+      if (ogDescription) ogDescription.content = "Armazenamento em nuvem MarksDrive.";
+    };
+  }, [share]);
   const formatBytes = useFormatBytes();
   const editable = share?.permission === "edit" && share.file.kind === "folder";
   const selectedIds =
@@ -347,11 +371,15 @@ function PublicSharePage() {
     <div className="flex h-dvh min-h-0 flex-col overflow-hidden bg-background text-foreground">
       <header className="shrink-0 border-b border-border bg-surface/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 w-full max-w-[1600px] items-center gap-3 px-4 sm:px-6">
-          <div className="flex size-9 items-center justify-center rounded-xl bg-accent/10 text-accent">
-            <LogoIcon className="size-5" />
-          </div>
+          <img
+            src={`/images/marks-drive/icon-${brandTheme}-128.png`}
+            alt="MarksDrive"
+            className="size-9 shrink-0 rounded-xl object-contain"
+          />
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold">Marks<span className="text-[#38bdf8]">Drive</span></p>
+            <p className="text-sm font-semibold">
+              Marks<span className="text-[#38bdf8]">Drive</span>
+            </p>
             <p className="truncate text-xs text-muted">
               {share
                 ? `${share.file.name} · ${share.file.kind === "folder" ? t("pub.sharedFolder") : formatBytes(share.file.size ?? 0)}`

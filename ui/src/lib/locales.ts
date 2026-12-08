@@ -116,7 +116,6 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "login.heroDescription":
       "Manage files, uploads, background jobs, channels, bots, sessions, and API access from one focused interface.",
     "login.cardTitle": "Sign in with Telegram",
-    "login.cardDescription": "API keys are reserved for rclone and external clients.",
     "login.methodLabel": "Sign-in method",
     "login.phoneTab": "Phone",
     "login.qrTab": "QR code",
@@ -1165,7 +1164,6 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "login.heroDescription":
       "Gestiona archivos, subidas, trabajos en segundo plano, canales, bots, sesiones y acceso API desde una interfaz sencilla.",
     "login.cardTitle": "Inicia sesión con Telegram",
-    "login.cardDescription": "Las claves API están reservadas para rclone y clientes externos.",
     "login.methodLabel": "Método de inicio de sesión",
     "login.phoneTab": "Teléfono",
     "login.qrTab": "Código QR",
@@ -2214,7 +2212,6 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "login.heroDescription":
       "Gerencie arquivos, envios, trabalhos em segundo plano, canais, bots, sessões e acesso à API em uma interface focada.",
     "login.cardTitle": "Entrar com o Telegram",
-    "login.cardDescription": "Chaves de API são reservadas para rclone e clientes externos.",
     "login.methodLabel": "Método de login",
     "login.phoneTab": "Telefone",
     "login.qrTab": "Código QR",
@@ -3259,7 +3256,6 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "login.heroDescription":
       "Управляйте файлами, загрузками, фоновыми задачами, каналами, ботами, сеансами и доступом к API в одном удобном интерфейсе.",
     "login.cardTitle": "Войти через Telegram",
-    "login.cardDescription": "API-ключи предназначены для rclone и внешних клиентов.",
     "login.methodLabel": "Способ входа",
     "login.phoneTab": "Телефон",
     "login.qrTab": "QR-код",
@@ -4307,7 +4303,6 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "login.heroDescription":
       "Gérez fichiers, téléversements, tâches de fond, chaînes, bots, sessions et accès API depuis une interface ciblée.",
     "login.cardTitle": "Se connecter avec Telegram",
-    "login.cardDescription": "Les clés API sont réservées à rclone et aux clients externes.",
     "login.methodLabel": "Méthode de connexion",
     "login.phoneTab": "Téléphone",
     "login.qrTab": "Code QR",
@@ -5365,7 +5360,6 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "login.heroDescription":
       "Verwalte Dateien, Uploads, Hintergrundaufgaben, Kanäle, Bots, Sitzungen und API-Zugriff in einer fokussierten Oberfläche.",
     "login.cardTitle": "Mit Telegram anmelden",
-    "login.cardDescription": "API-Schlüssel sind für rclone und externe Clients reserviert.",
     "login.methodLabel": "Anmeldemethode",
     "login.phoneTab": "Telefon",
     "login.qrTab": "QR-Code",
@@ -6412,7 +6406,6 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "login.heroDescription":
       "在一个专注的界面中管理文件、上传、后台任务、频道、机器人、会话和 API 访问。",
     "login.cardTitle": "使用 Telegram 登录",
-    "login.cardDescription": "API 密钥仅供 rclone 和外部客户端使用。",
     "login.methodLabel": "登录方式",
     "login.phoneTab": "手机",
     "login.qrTab": "二维码",

@@ -35,6 +35,16 @@ export default defineConfig({
         launchOptions: { executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH },
       },
     },
+    ...(process.env.PLAYWRIGHT_RUN_FIREFOX_CSP === "1"
+      ? [
+          {
+            name: "firefox-csp",
+            testMatch: /login-responsive\.spec\.ts$/,
+            grep: /desktop login keeps the hero brand/,
+            use: { browserName: "firefox" as const },
+          },
+        ]
+      : []),
   ],
   webServer: externalBaseURL
     ? undefined

@@ -1,19 +1,19 @@
 import { Button, Card, Description, Input, Label, Spinner, Tabs, TextField } from "@heroui/react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
+import { $api } from "@/api/client";
+import { userMessage } from "@/api/errors";
+import { currentUserQueryOptions } from "@/auth/queries";
+import { newIdempotencyKey } from "@/features/shared/idempotency";
+import { useTimeOnlyFormatter } from "@/lib/format";
+import { useAppLocale } from "@/lib/locale";
+import { getQueryClient } from "@/lib/queryClient";
+import { useTheme } from "@/lib/theme";
 import PhoneIcon from "~icons/gravity-ui/person";
 import QrIcon from "~icons/gravity-ui/qr-code";
 import ShieldIcon from "~icons/gravity-ui/shield-check";
-import { $api } from "@/api/client";
-import { userMessage } from "@/api/errors";
-import { newIdempotencyKey } from "@/features/shared/idempotency";
-import { useAppLocale } from "@/lib/locale";
-import { useTheme } from "@/lib/theme";
-import { useTimeOnlyFormatter } from "@/lib/format";
-import { getQueryClient } from "@/lib/queryClient";
-import { currentUserQueryOptions } from "@/auth/queries";
 
 type Step = "phone" | "code" | "password";
 type Flow = {
@@ -45,6 +45,8 @@ function LoginPage() {
   const { t } = useAppLocale();
   const { resolvedTheme } = useTheme();
   const brandTheme = resolvedTheme === "dark" ? "escuro" : "claro";
+  const versionLabel = import.meta.env.VITE_APP_VERSION;
+  const copyrightYear = new Date().getFullYear();
   useEffect(() => {
     const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
     if (favicon) favicon.href = `/images/marks-drive/icon-${brandTheme}-32.png`;
@@ -66,6 +68,13 @@ function LoginPage() {
   const startQr = $api.useMutation("post", "/v1/auth/telegram/qr/start");
   const pollQr = $api.useMutation("post", "/v1/auth/cookie/telegram/qr/poll");
   const pending = startPhone.isPending || verifyCode.isPending || verifyPassword.isPending;
+
+  useEffect(() => {
+    const focused = document.activeElement;
+    if (focused instanceof HTMLElement && focused.matches("input")) {
+      focused.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  }, [step]);
 
   const finish = async () => {
     const query = currentUserQueryOptions();
@@ -164,7 +173,7 @@ function LoginPage() {
   }, [method]);
 
   return (
-    <main className="grid min-h-dvh bg-background text-foreground lg:grid-cols-[minmax(0,1.1fr)_minmax(24rem,0.9fr)]">
+    <main className="login-page grid min-h-dvh bg-background text-foreground lg:grid-cols-[minmax(0,1.1fr)_minmax(24rem,0.9fr)]">
       <section className="hidden border-r border-border bg-sidebar/70 p-12 lg:flex lg:flex-col lg:justify-between">
         <img
           src={`/images/marks-drive/banner-${brandTheme}-1200.webp`}
@@ -179,35 +188,59 @@ function LoginPage() {
           <p className="mt-4 max-w-lg text-sm leading-6 text-muted">{t("login.heroDescription")}</p>
         </div>
       </section>
-      <section className="flex items-center justify-center p-4 sm:p-8 lg:p-12">
-        <Card className="w-full max-w-md border border-border bg-surface/90 shadow-xl">
-          <Card.Header className="block px-6 pt-6">
-            <Card.Title>{t("login.cardTitle")}</Card.Title>
-            <Card.Description>{t("login.cardDescription")}</Card.Description>
+      <section className="login-form-panel flex h-dvh min-h-0 min-w-0 flex-col items-center overflow-x-hidden overflow-y-auto overscroll-contain">
+        <Card
+          data-testid="login-card"
+          className="my-auto w-full min-w-0 max-w-md shrink-0 border border-border bg-surface/90 shadow-xl"
+        >
+          <Card.Header className="block min-w-0 px-3 pt-5 min-[400px]:px-4 sm:px-6 sm:pt-6">
+            <img
+              src={`/images/marks-drive/icon-${brandTheme}-128.png`}
+              alt="MarksDrive"
+              className="login-brand-mark mx-auto mb-3 object-contain lg:hidden"
+            />
+            <Card.Title className="text-center">{t("login.cardTitle")}</Card.Title>
           </Card.Header>
-          <Card.Content className="space-y-5 px-6 pb-6">
+          <Card.Content className="w-full min-w-0 space-y-5 px-3 pb-5 min-[400px]:px-4 sm:px-6 sm:pb-6">
             <Tabs
+              className="w-full min-w-0"
               selectedKey={method}
               onSelectionChange={(key) => {
                 setMethod(key as "phone" | "qr");
                 setStep("phone");
               }}
             >
-              <Tabs.ListContainer>
-                <Tabs.List aria-label={t("login.methodLabel")}>
-                  <Tabs.Tab id="phone">
-                    <PhoneIcon className="size-4" /> {t("login.phoneTab")}
+              <Tabs.ListContainer className="w-full min-w-0">
+                <Tabs.List
+                  aria-label={t("login.methodLabel")}
+                  className="grid w-full min-w-0 grid-cols-2"
+                >
+                  <Tabs.Tab
+                    id="phone"
+                    aria-label={t("login.phoneTab")}
+                    className="flex w-full min-w-0 items-center justify-center gap-1 px-1.5 text-xs min-[360px]:px-2 min-[360px]:text-sm"
+                  >
+                    <PhoneIcon className="size-4 shrink-0" />
+                    <span className="min-w-0 truncate max-[359px]:hidden">
+                      {t("login.phoneTab")}
+                    </span>
                   </Tabs.Tab>
-                  <Tabs.Tab id="qr">
-                    <QrIcon className="size-4" /> {t("login.qrTab")}
+                  <Tabs.Tab
+                    id="qr"
+                    aria-label={t("login.qrTab")}
+                    className="flex w-full min-w-0 items-center justify-center gap-1 px-1.5 text-xs min-[360px]:px-2 min-[360px]:text-sm"
+                  >
+                    <QrIcon className="size-4 shrink-0" />
+                    <span className="min-w-0 truncate max-[359px]:hidden">{t("login.qrTab")}</span>
                   </Tabs.Tab>
                 </Tabs.List>
               </Tabs.ListContainer>
-              <Tabs.Panel id="phone" className="space-y-4 pt-4">
+              <Tabs.Panel id="phone" className="min-w-0 space-y-4 pt-4">
                 {step === "phone" && (
-                  <TextField className="grid gap-1">
+                  <TextField className="grid min-w-0 gap-1">
                     <Label>{t("login.phoneLabel")}</Label>
                     <Input
+                      className="w-full min-w-0 max-w-full"
                       autoFocus
                       placeholder="+12025550123"
                       value={phone}
@@ -217,9 +250,10 @@ function LoginPage() {
                   </TextField>
                 )}
                 {step === "code" && (
-                  <TextField className="grid gap-1">
+                  <TextField className="grid min-w-0 gap-1">
                     <Label>{t("login.codeLabel")}</Label>
                     <Input
+                      className="w-full min-w-0 max-w-full"
                       autoFocus
                       inputMode="numeric"
                       value={code}
@@ -228,9 +262,10 @@ function LoginPage() {
                   </TextField>
                 )}
                 {step === "password" && (
-                  <TextField className="grid gap-1">
+                  <TextField className="grid min-w-0 gap-1">
                     <Label>{t("login.passwordLabel")}</Label>
                     <Input
+                      className="w-full min-w-0 max-w-full"
                       autoFocus
                       type="password"
                       value={password}
@@ -239,7 +274,7 @@ function LoginPage() {
                   </TextField>
                 )}
                 <Button
-                  className="w-full"
+                  className="w-full min-w-0"
                   onPress={submitPhone}
                   isDisabled={
                     pending ||
@@ -252,7 +287,7 @@ function LoginPage() {
                 {step !== "phone" && (
                   <Button
                     variant="ghost"
-                    className="w-full"
+                    className="w-full min-w-0"
                     onPress={() => {
                       setStep("phone");
                       setFlowId("");
@@ -264,10 +299,15 @@ function LoginPage() {
                   </Button>
                 )}
               </Tabs.Panel>
-              <Tabs.Panel id="qr" className="space-y-4 pt-4">
-                <div className="grid min-h-72 place-items-center rounded-xl border border-border bg-white p-5 text-black">
+              <Tabs.Panel id="qr" className="min-w-0 space-y-4 pt-4">
+                <div className="grid min-h-72 w-full min-w-0 place-items-center rounded-xl border border-border bg-white p-3 text-black min-[360px]:p-5">
                   {qrUrl ? (
-                    <QRCodeSVG value={qrUrl} size={220} aria-label={t("login.qrAria")} />
+                    <QRCodeSVG
+                      value={qrUrl}
+                      size={220}
+                      className="h-auto max-w-full"
+                      aria-label={t("login.qrAria")}
+                    />
                   ) : (
                     <Spinner size="lg" />
                   )}
@@ -284,6 +324,14 @@ function LoginPage() {
             </Tabs>
           </Card.Content>
         </Card>
+        <footer
+          data-testid="login-footer"
+          className="mt-4 mb-1 flex w-full max-w-md shrink-0 flex-wrap items-center justify-center gap-x-2 gap-y-0.5 px-2 text-center text-xs text-muted"
+        >
+          <span className="[overflow-wrap:anywhere]">
+            MarksDrive v{versionLabel} · © {copyrightYear} Marks
+          </span>
+        </footer>
       </section>
     </main>
   );

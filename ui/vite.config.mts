@@ -45,6 +45,26 @@ function foliatePatches() {
   };
 }
 
+function zodCspPatch() {
+  return {
+    name: "zod-csp-jitless",
+    enforce: "pre" as const,
+    transform(code: string, id: string) {
+      if (!id.replaceAll("\\", "/").endsWith("/node_modules/zod/v4/core/util.js")) return;
+
+      const startMarker = "export const allowsEval = /* @__PURE__*/ cached(() => {";
+      const endMarker = "\n});\nexport function isPlainObject";
+      const start = code.indexOf(startMarker);
+      const end = start < 0 ? -1 : code.indexOf(endMarker, start);
+      if (start < 0 || end < 0) {
+        throw new Error("Pinned Zod CSP probe changed; review the replacement before building.");
+      }
+
+      return `${code.slice(0, start)}export const allowsEval = /* @__PURE__*/ cached(() => false);${code.slice(end + "\n});".length)}`;
+    },
+  };
+}
+
 export default defineConfig(() => {
   const backendAddress = process.env.TELDRIVE_HTTP_ADDRESS ?? "127.0.0.1:8080";
   const backendHost = backendAddress.startsWith("0.0.0.0:")
@@ -56,6 +76,7 @@ export default defineConfig(() => {
       "import.meta.env.VITE_APP_VERSION": JSON.stringify(process.env.VERSION?.trim() || "dev"),
     },
     plugins: [
+      zodCspPatch(),
       foliatePatches(),
       tanstackRouter(),
       react(),
