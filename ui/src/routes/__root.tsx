@@ -80,6 +80,12 @@ function Sidebar({
   const navigate = useNavigate();
   const matchRoute = useMatchRoute();
   const { t } = useAppLocale();
+  const { resolvedTheme } = useTheme();
+  const brandTheme = resolvedTheme === "dark" ? "escuro" : "claro";
+  useEffect(() => {
+    const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (favicon) favicon.href = `/images/marks-drive/icon-${brandTheme}-32.png`;
+  }, [resolvedTheme]);
   const routeSearch = useLocation({
     select: (location) => location.search as Record<string, unknown>,
   });
@@ -175,12 +181,11 @@ function Sidebar({
       )}
     >
       <div className="flex h-16 items-center gap-3 px-4">
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-[#0f172a] text-[#38bdf8]">
-          <svg aria-hidden="true" viewBox="0 0 24 24" className="size-6 fill-none stroke-current" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M4 18V6l8 8 8-8v12" />
-            <circle cx="20" cy="19" r="1" className="fill-[#22c55e] stroke-none" />
-          </svg>
-        </div>
+        <img
+          src={`/images/marks-drive/icon-${brandTheme}-128.png`}
+          alt="Marks Drive"
+          className="size-9 shrink-0 rounded-xl object-contain"
+        />
         <div
           className={cn(
             "min-w-0 overflow-hidden whitespace-nowrap transition-[width,opacity] duration-200",

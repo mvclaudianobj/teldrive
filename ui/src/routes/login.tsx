@@ -10,6 +10,7 @@ import { $api } from "@/api/client";
 import { userMessage } from "@/api/errors";
 import { newIdempotencyKey } from "@/features/shared/idempotency";
 import { useAppLocale } from "@/lib/locale";
+import { useTheme } from "@/lib/theme";
 import { useTimeOnlyFormatter } from "@/lib/format";
 import { getQueryClient } from "@/lib/queryClient";
 import { currentUserQueryOptions } from "@/auth/queries";
@@ -42,6 +43,12 @@ function isSession(value: unknown): value is CookieSession {
 function LoginPage() {
   const navigate = useNavigate();
   const { t } = useAppLocale();
+  const { resolvedTheme } = useTheme();
+  const brandTheme = resolvedTheme === "dark" ? "escuro" : "claro";
+  useEffect(() => {
+    const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (favicon) favicon.href = `/images/marks-drive/icon-${brandTheme}-32.png`;
+  }, [resolvedTheme]);
   const formatTime = useTimeOnlyFormatter();
   const { redirect } = Route.useSearch();
   const [method, setMethod] = useState<"phone" | "qr">("phone");
@@ -159,9 +166,11 @@ function LoginPage() {
   return (
     <main className="grid min-h-dvh bg-background text-foreground lg:grid-cols-[minmax(0,1.1fr)_minmax(24rem,0.9fr)]">
       <section className="hidden border-r border-border bg-sidebar/70 p-12 lg:flex lg:flex-col lg:justify-between">
-        <div className="flex size-11 items-center justify-center rounded-xl bg-accent font-semibold text-accent-foreground">
-          TD
-        </div>
+        <img
+          src={`/images/marks-drive/banner-${brandTheme}-1200.webp`}
+          alt="Marks Drive"
+          className="h-auto w-64 max-w-full rounded-xl object-contain"
+        />
         <div className="my-auto max-w-xl">
           <p className="mb-3 text-xs font-medium uppercase tracking-[0.16em] text-accent">
             {t("login.kicker")}

@@ -112,7 +112,7 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "readerSettings.description": "PDF brightness and document storage in this browser.",
     "settings.item.jobs": "Periodic Jobs",
     "login.kicker": "MarksDrive",
-    "login.heroTitle": "Your Telegram-backed cloud drive.",
+    "login.heroTitle": "Your cloud drive with plenty of space.",
     "login.heroDescription":
       "Manage files, uploads, background jobs, channels, bots, sessions, and API access from one focused interface.",
     "login.cardTitle": "Sign in with Telegram",
@@ -1161,7 +1161,7 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "readerSettings.description": "Brillo de PDF y almacenamiento de documentos en este navegador.",
     "settings.item.jobs": "Trabajos periódicos",
     "login.kicker": "MarksDrive",
-    "login.heroTitle": "Tu unidad en la nube con Telegram.",
+    "login.heroTitle": "Tu disco en la nube con espacio de sobra.",
     "login.heroDescription":
       "Gestiona archivos, subidas, trabajos en segundo plano, canales, bots, sesiones y acceso API desde una interfaz sencilla.",
     "login.cardTitle": "Inicia sesión con Telegram",
@@ -2210,7 +2210,7 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "readerSettings.description": "Brilho de PDF e armazenamento de documentos neste navegador.",
     "settings.item.jobs": "Trabalhos periódicos",
     "login.kicker": "MarksDrive",
-    "login.heroTitle": "Seu disco em nuvem com Telegram.",
+    "login.heroTitle": "Seu disco em nuvem com espaço de sobra.",
     "login.heroDescription":
       "Gerencie arquivos, envios, trabalhos em segundo plano, canais, bots, sessões e acesso à API em uma interface focada.",
     "login.cardTitle": "Entrar com o Telegram",
@@ -3255,7 +3255,7 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "readerSettings.description": "Яркость PDF и хранение документов в этом браузере.",
     "settings.item.jobs": "Периодические задачи",
     "login.kicker": "MarksDrive",
-    "login.heroTitle": "Ваш облачный диск на базе Telegram.",
+    "login.heroTitle": "Ваше облачное хранилище с запасом места.",
     "login.heroDescription":
       "Управляйте файлами, загрузками, фоновыми задачами, каналами, ботами, сеансами и доступом к API в одном удобном интерфейсе.",
     "login.cardTitle": "Войти через Telegram",
@@ -4303,7 +4303,7 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
       "Luminosité des PDF et stockage des documents dans ce navigateur.",
     "settings.item.jobs": "Tâches périodiques",
     "login.kicker": "MarksDrive",
-    "login.heroTitle": "Votre disque cloud basé sur Telegram.",
+    "login.heroTitle": "Votre espace cloud avec beaucoup de place.",
     "login.heroDescription":
       "Gérez fichiers, téléversements, tâches de fond, chaînes, bots, sessions et accès API depuis une interface ciblée.",
     "login.cardTitle": "Se connecter avec Telegram",
@@ -5361,7 +5361,7 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "readerSettings.description": "PDF-Helligkeit und Dokumentenspeicherung in diesem Browser.",
     "settings.item.jobs": "Periodische Aufgaben",
     "login.kicker": "MarksDrive",
-    "login.heroTitle": "Dein Cloud-Speicher auf Telegram-Basis.",
+    "login.heroTitle": "Dein Cloud-Speicher mit viel Platz.",
     "login.heroDescription":
       "Verwalte Dateien, Uploads, Hintergrundaufgaben, Kanäle, Bots, Sitzungen und API-Zugriff in einer fokussierten Oberfläche.",
     "login.cardTitle": "Mit Telegram anmelden",
@@ -6408,7 +6408,7 @@ export const STRINGS: Record<AppLocale, Record<string, string>> = {
     "readerSettings.description": "此浏览器中的 PDF 亮度和文档存储设置。",
     "settings.item.jobs": "定期任务",
     "login.kicker": "MarksDrive",
-    "login.heroTitle": "基于 Telegram 的云盘。",
+    "login.heroTitle": "空间充足的云盘。",
     "login.heroDescription":
       "在一个专注的界面中管理文件、上传、后台任务、频道、机器人、会话和 API 访问。",
     "login.cardTitle": "使用 Telegram 登录",
