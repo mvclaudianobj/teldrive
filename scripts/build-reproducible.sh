@@ -25,18 +25,27 @@ case "$CACHE_DIR" in
   /*) ;;
   *) echo 'CACHE_DIR must be an absolute path' >&2; exit 1 ;;
 esac
+[[ "$OUT_DIR" != '/' && "$CACHE_DIR" != '/' ]] || { echo 'build paths cannot be filesystem root' >&2; exit 1; }
+mkdir -p -- "$(dirname -- "$OUT_DIR")" "$(dirname -- "$CACHE_DIR")"
+OUT_DIR="$(cd -- "$(dirname -- "$OUT_DIR")" && pwd -P)/$(basename -- "$OUT_DIR")"
+CACHE_DIR="$(cd -- "$(dirname -- "$CACHE_DIR")" && pwd -P)/$(basename -- "$CACHE_DIR")"
 case "$OUT_DIR/" in
   "$ROOT/"*) echo 'OUT_DIR must be outside the checkout' >&2; exit 1 ;;
 esac
 case "$CACHE_DIR/" in
   "$ROOT/"*) echo 'CACHE_DIR must be outside the checkout' >&2; exit 1 ;;
 esac
+case "$CACHE_DIR/" in
+  "$OUT_DIR/"*) echo 'CACHE_DIR must be separate from OUT_DIR' >&2; exit 1 ;;
+esac
+case "$OUT_DIR/" in
+  "$CACHE_DIR/"*) echo 'CACHE_DIR must be separate from OUT_DIR' >&2; exit 1 ;;
+esac
 [[ ! -e "$OUT_DIR" ]] || { echo 'OUT_DIR already exists; choose a new directory' >&2; exit 1; }
 [[ -z "$(git -C "$ROOT" status --porcelain)" ]] || { echo 'checkout must be clean' >&2; exit 1; }
 SOURCE_SHA="$(git -C "$ROOT" rev-parse --verify "${SOURCE_REF}^{commit}")"
 
 mkdir -p "$OUT_DIR" "$CACHE_DIR/bun" "$CACHE_DIR/go-mod" "$CACHE_DIR/go-build"
-OUT_DIR="$(cd -- "$OUT_DIR" && pwd -P)"
 CACHE_DIR="$(cd -- "$CACHE_DIR" && pwd -P)"
 SOURCE_DIR="$OUT_DIR/source"
 mkdir "$SOURCE_DIR"
